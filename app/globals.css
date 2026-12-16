@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Derived from the `create-frontend` Dusk (dark) theme: charcoal neutrals per brief,
+   plum primary replaced with amber, apricot accent kept warm. Dark-only product. */
+:root {
+  --background: #111010;
+  --foreground: #f4eee5;
+  --surface: #1b1a18;
+  --muted: #26231f;
+  --muted-foreground: #b3a893;
+  --border: #38342e;
+  --input: #7a7264;
+  --primary: #e8a33d;
+  --primary-foreground: #211406;
+  --accent: #d97742;
+  --accent-foreground: #2c1a10;
+  --ring: #f2b96b;
+  --danger: #f0958a;
+  --success: #9ecfa8;
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-heading: var(--font-display), Georgia, serif;
+  --font-body: var(--font-body-next), system-ui, sans-serif;
+  --radius-sm: var(--radius-sm); --radius-md: var(--radius-md); --radius-lg: var(--radius-lg);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-body); }
+::selection { background: color-mix(in oklch, var(--primary) 35%, transparent); }
+input, textarea, select { caret-color: var(--primary); }
+button:not(:disabled), a[href] { cursor: pointer; }
+button:not(:disabled):active { transform: scale(0.98); }
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+/* Single dark token system across the whole app (no light/dark mixing). */
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.field { width: 100%; min-height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--input);
+  background: var(--surface); color: var(--foreground); padding: 0.625rem 0.75rem; font-size: 0.95rem; }
+.field::placeholder { color: var(--muted-foreground); }
+textarea.field { min-height: 96px; resize: vertical; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 200ms ease-out both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toastIn 200ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

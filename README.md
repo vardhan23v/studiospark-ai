@@ -1,8 +1,18 @@
 # StudioSpark AI — AI-Powered YouTube Idea Machine
 
-A small, polished internal tool for **The Moon Devs** music & film studio: enter a
-project idea and get a complete, ready-to-publish YouTube pack — generated live by Groq
-(not hardcoded templates).
+**Live:** https://studiospark-ai.vercel.app · **Repo:** https://github.com/vardhan23v/studiospark-ai
+
+## About
+
+StudioSpark AI is an AI-powered YouTube content idea generator built for **The Moon Devs**
+music & film studio — and for the independent musicians, filmmakers, producers, and creators
+who work the same way. Turn a simple creative idea into a complete, ready-to-publish YouTube
+pack in seconds: 10 title suggestions with reasons, an engaging description, hashtags, SEO
+tags, three thumbnail concepts, and a promotional social caption — generated live by Groq,
+never from hardcoded templates.
+
+Built with Next.js (App Router), TypeScript, Tailwind CSS, and Lucide React. The Groq API key
+stays server-side (`POST /api/generate`); deploy your own copy on Vercel in minutes (below).
 
 **Output per generation:** 10 title suggestions (with reasons) · engaging description ·
 hashtags · SEO tags · 3 thumbnail concepts · 1 promotional social caption.
